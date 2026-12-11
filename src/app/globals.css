@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  /* Muzu Collection Identity: Vogue Beauty-Tech Obsidian + Electric Magenta (#EE1C73) + Silk Porcelain + Rose Chrome */
+  --bg-porcelain: #FDF9FA;
+  --bg-blush: #F7EDF2;
+  --obsidian: #0E0A0D;
+  --obsidian-soft: #1B1419;
+  --magenta: #EE1C73;
+  --magenta-deep: #C4125C;
+  --rose-chrome: #F6A9C6;
+  --champagne: #E8C5B5;
+  --ink: #171115;
+  --ink-muted: #665862;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-porcelain);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-porcelain);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Runway editorial marquee */
+@keyframes runway-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.runway-track {
+  display: flex;
+  width: max-content;
+  animation: runway-scroll 28s linear infinite;
+}
+
+.runway-track:hover {
+  animation-play-state: paused;
+}
+
+/* Glossy beauty-tech hover lift */
+.atelier-card {
+  position: relative;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.atelier-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 48px -20px rgba(238, 28, 115, 0.24);
+}
+
+/* Soft chrome ambient pulse */
+@keyframes magenta-aura {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.52;
+    transform: scale(1.07);
+  }
+}
+
+.magenta-aura {
+  animation: magenta-aura 8s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
